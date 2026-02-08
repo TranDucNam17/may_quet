@@ -1,0 +1,150 @@
+<!-- res/layout/activity_scan.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <!-- (1) Khu vực status -->
+    <TextView
+        android:id="@+id/tvScanStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Sẵn sàng quét"
+        android:textSize="18sp"
+        android:padding="12dp"
+        android:background="@drawable/bg_status_neutral"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- (2) Khu vực 4 trường -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/boxInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:padding="12dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toBottomOf="@id/tvScanStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Trường 1 (hiển thị từ màn 1) -->
+        <TextView
+            android:id="@+id/tvLabel1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trường 1:"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/tvValue1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:paddingStart="8dp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tvLabel1"
+            app:layout_constraintStart_toEndOf="@id/tvLabel1"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Trường 2 (hiển thị từ màn 1) -->
+        <TextView
+            android:id="@+id/tvLabel2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trường 2:"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/tvLabel1"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/tvValue2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:paddingStart="8dp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tvLabel2"
+            app:layout_constraintStart_toEndOf="@id/tvLabel2"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Trường 3 (nhập/quét) -->
+        <EditText
+            android:id="@+id/edtField3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Trường 3 (nhập hoặc quét)"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/tvLabel2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Trường 4 (nhập/quét) -->
+        <EditText
+            android:id="@+id/edtField4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Trường 4 (nhập hoặc quét)"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/edtField3"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- (4) Khu vực 4 button ở đáy -->
+    <LinearLayout
+        android:id="@+id/bottomActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="4"
+        android:layout_marginTop="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnAction1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Quét"/>
+
+        <Button
+            android:id="@+id/btnAction2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Thêm"/>
+
+        <Button
+            android:id="@+id/btnAction3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Xóa hết"/>
+
+        <Button
+            android:id="@+id/btnAction4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Hoàn tất"/>
+    </LinearLayout>
+
+    <!-- (3) RecyclerView danh sách ở giữa -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/boxInfo"
+        app:layout_constraintBottom_toTopOf="@id/bottomActions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
